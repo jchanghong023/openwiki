@@ -319,27 +319,6 @@ export async function replaceRepositoryPageManifest(
 }
 
 /**
- * Checks whether committed coverage proves one page completed for a source.
- *
- * The current Markdown and Claims page versions are rechecked so a stale
- * manifest entry cannot promote a pending PageJob.
- *
- * @param root - Absolute repository root.
- * @param page - Canonical factual page path.
- * @param source - Exact active-run source checkpoint.
- * @returns Whether the page is durable and current for the checkpoint.
- */
-export async function isRepositoryPageCompletionCurrent(
-  root: string,
-  page: string,
-  source: RepositorySourceCheckpoint,
-): Promise<boolean> {
-  return (
-    (await getCurrentRepositoryPageCompletion(root, page, source)) !== null
-  );
-}
-
-/**
  * Returns current durable completion coverage for one page.
  *
  * @param root - Absolute repository root.

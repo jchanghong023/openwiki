@@ -136,17 +136,6 @@ Link integrity:
 `;
 }
 
-export function createDiagramInstructions(): string {
-  return `
-Diagram discipline:
-- Where a runtime flow, lifecycle, data model, or non-trivial control flow is clearer as a picture than as prose, embed a Mermaid diagram in a fenced \`\`\`mermaid block on the most relevant page. Use sequenceDiagram for request/runtime flows, stateDiagram-v2 for lifecycles, erDiagram for the data model, and flowchart for branching control flow.
-- Ground every diagram in inspected source. Do not invent participants, states, entities, or relationships the code does not support.
-- Keep diagrams accurate on update runs. A stale diagram is a stale claim, not existing structure to preserve: fix it in the same edit as the surrounding prose.
-- Add a diagram wherever a page documents a request or runtime flow, a call sequence, a lifecycle or state machine, or a data model. These are the high-value cases, and a typical repository wiki has several of them, not one overall. Skip pages that are navigation, reference tables, or configuration. Prefer a few strong diagrams over decorating every page, give each a one-line caption, and consult the mermaid-diagrams skill for label-safety rules.
-- OpenWiki checks basic Mermaid structure after the run. If you find a text fence preceded by "openwiki: mermaid parse failed", use the explanation in the comment to repair the diagram, restore the \`\`\`mermaid fence, and remove the comment. The check does not verify all Mermaid syntax.
-`;
-}
-
 function formatGitHistoryHint(openWikiIgnore?: OpenWikiIgnore): string {
   return openWikiIgnore?.isActive
     ? "Git history is unavailable while .openwikiignore is active; rely on allowed source files and tests without bypassing the restriction. "

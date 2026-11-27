@@ -464,21 +464,6 @@ export async function getRepositorySourcePaths(
 }
 
 /**
- * Hashes every model-visible repository source input for one semantic plan.
- *
- * @param cwd - Absolute Git repository root.
- * @param openWikiIgnore - Ignore rules loaded for this run.
- * @returns A versioned `sha256:` fingerprint.
- */
-export async function createRepositorySourceFingerprint(
-  cwd: string,
-  openWikiIgnore: OpenWikiIgnore,
-): Promise<string> {
-  return (await createRepositorySourceSnapshot(cwd, openWikiIgnore))
-    .fingerprint;
-}
-
-/**
  * Resolves the current commit identity, including a stable unborn-branch form.
  */
 async function readFingerprintHead(cwd: string): Promise<string> {

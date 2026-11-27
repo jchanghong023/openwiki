@@ -62,7 +62,6 @@ export const AWS_SECRET_ACCESS_KEY_ENV_KEY = "AWS_SECRET_ACCESS_KEY";
 export const AWS_SESSION_TOKEN_ENV_KEY = "AWS_SESSION_TOKEN";
 export const AWS_REGION_ENV_KEY = "AWS_REGION";
 export const AWS_DEFAULT_REGION_ENV_KEY = "AWS_DEFAULT_REGION";
-export const AWS_ROLE_ARN_ENV_KEY = "AWS_ROLE_ARN";
 export const AWS_WEB_IDENTITY_TOKEN_FILE_ENV_KEY =
   "AWS_WEB_IDENTITY_TOKEN_FILE";
 export const AWS_BEARER_TOKEN_BEDROCK_ENV_KEY = "AWS_BEARER_TOKEN_BEDROCK";
@@ -460,10 +459,6 @@ export const PROVIDER_CONFIGS: Record<OpenWikiProvider, ProviderConfig> = {
 
 export const DEFAULT_MODEL_ID =
   PROVIDER_CONFIGS[DEFAULT_PROVIDER].modelOptions[0]?.id ?? "gpt-5.6-terra";
-
-export const SUGGESTED_MODEL_IDS = PROVIDER_CONFIGS[
-  DEFAULT_PROVIDER
-].modelOptions.map((model) => model.id);
 
 export function getProviderConfig(provider: OpenWikiProvider): ProviderConfig {
   return PROVIDER_CONFIGS[provider];
@@ -876,13 +871,6 @@ export function getProviderBaseUrlWarnings(
   }
 
   return [];
-}
-
-export function isValidProviderBaseUrl(
-  provider: OpenWikiProvider,
-  value: string,
-): boolean {
-  return getProviderBaseUrlWarnings(provider, value).length === 0;
 }
 
 function isChatCompletionsEndpointUrl(value: string): boolean {

@@ -154,17 +154,6 @@ export async function validateWikiInternalLinks(
 }
 
 /**
- * Formats link issues into a single actionable diagnostic message.
- */
-export function formatWikiLinkIssues(issues: WikiLinkIssue[]): string {
-  const lines = issues.map(
-    (issue) =>
-      `${issue.sourcePath}:${issue.line} [${issue.href}] ${issue.message}`,
-  );
-  return `OpenWiki internal link validation found broken links:\n${lines.join("\n")}`;
-}
-
-/**
  * Builds the HTML comment stamp placed above a broken internal link.
  */
 export function formatBrokenLinkStamp(href: string, message: string): string {

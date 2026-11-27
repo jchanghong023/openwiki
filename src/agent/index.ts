@@ -10,7 +10,6 @@ import { SqliteSaver } from "@langchain/langgraph-checkpoint-sqlite";
 import { ChatOpenAI } from "@langchain/openai";
 import { ChatOpenRouter } from "@langchain/openrouter";
 import type { BaseChatModel } from "@langchain/core/language_models/chat_models";
-import type { Event as ProtocolEvent } from "@langchain/protocol";
 import { createDeepAgent, createFilesystemMiddleware } from "deepagents";
 import { createOpenWikiConnectorTools } from "../connectors/tools.js";
 import {
@@ -1640,43 +1639,6 @@ export function parseAgentStreamChunk(chunk: unknown): OpenWikiRunEvent | null {
         text,
       }
     : null;
-}
-
-/**
- * Parses the Agent Protocol event shape exposed by the public agent factory.
- */
-export function parseStreamEvent(chunk: unknown): OpenWikiRunEvent | null {
-  if (!isProtocolStreamEvent(chunk)) {
-    return null;
-  }
-
-  if (chunk.method === "messages") {
-    const text = extractMessageText(chunk.params.data);
-
-    return text.length > 0
-      ? {
-          source: getStreamSource(chunk.params.namespace),
-          type: "text",
-          text,
-        }
-      : null;
-  }
-
-  if (chunk.method === "tools") {
-    return parseToolStreamEvent(chunk.params.data);
-  }
-
-  return null;
-}
-
-function isProtocolStreamEvent(value: unknown): value is ProtocolEvent {
-  return (
-    isRecord(value) &&
-    value.type === "event" &&
-    typeof value.method === "string" &&
-    isRecord(value.params) &&
-    "data" in value.params
-  );
 }
 
 function isAgentStreamChunk(
